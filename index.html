@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azimut Yachts for Sale | YachtWay</title>
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f4ef;
+    --color-background-tertiary: #ebeae3;
+    --color-background-info: #e6f1fb;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #5a5a5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #0c447c;
+    --color-border-tertiary: rgba(0, 0, 0, 0.12);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1f1f1f;
+      --color-background-secondary: #2a2a2a;
+      --color-background-tertiary: #333333;
+      --color-background-info: #042c53;
+      --color-text-primary: #f0f0f0;
+      --color-text-secondary: #b0b0b0;
+      --color-text-tertiary: #888888;
+      --color-text-info: #85b7eb;
+      --color-border-tertiary: rgba(255, 255, 255, 0.15);
+    }
+    body { background: #161616; }
+  }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background: var(--color-background-tertiary);
+    line-height: 1.5;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1, h2 { font-weight: 500; margin: 0; }
+  select, button, input[type="text"] {
+    font-family: inherit;
+    font-size: 13px;
+    height: 36px;
+    padding: 0 12px;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  input[type="text"] { cursor: text; }
+  button:hover { background: var(--color-background-secondary); }
+  a { color: inherit; }
+  details { margin: 0; }
+  details summary {
+    list-style: none; cursor: pointer;
+    padding: 14px 16px; font-size: 14px; font-weight: 500;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; font-size: 18px; color: var(--color-text-secondary); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details .answer { padding: 0 16px 14px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .video-card, .article-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    overflow: hidden; text-decoration: none; display: block;
+  }
+  .video-thumb, .article-thumb {
+    aspect-ratio: 16/9; background: var(--color-background-tertiary);
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-icon::after {
+    content: ""; width: 0; height: 0;
+    border-left: 12px solid white;
+    border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+    margin-left: 3px;
+  }
+  .video-duration {
+    position: absolute; bottom: 6px; right: 6px;
+    background: rgba(0, 0, 0, 0.75); color: white;
+    font-size: 11px; padding: 2px 6px; border-radius: 3px;
+  }
+  .switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: var(--color-background-tertiary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 20px; transition: 0.2s;
+  }
+  .slider::before {
+    content: ""; position: absolute;
+    height: 14px; width: 14px; left: 2px; top: 2px;
+    background: white; border-radius: 50%; transition: 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .switch input:checked + .slider { background: var(--color-text-info); border-color: var(--color-text-info); }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+
+  .tab {
+    font-size: 13px; color: var(--color-text-secondary);
+    padding: 12px 0; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s;
+  }
+  .tab:hover { color: var(--color-text-primary); }
+  .tab.active {
+    font-weight: 500; color: var(--color-text-primary);
+    border-bottom-color: var(--color-text-primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .event-row {
+    display: flex; gap: 12px; align-items: center;
+    padding: 10px 12px; border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md); margin-bottom: 8px;
+  }
+  .event-date {
+    width: 44px; text-align: center; padding: 6px 0;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+  }
+
+  /* Filter field wrapper */
+  .filter-field {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-primary);
+    padding: 7px 12px 8px;
+  }
+  .filter-field .label-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: var(--color-text-secondary);
+    margin-bottom: 6px;
+  }
+  .filter-field .value {
+    font-size: 12px; font-weight: 500; color: var(--color-text-primary);
+  }
+
+  /* Dual-handle range slider */
+  .range-slider {
+    position: relative; width: 100%; height: 18px;
+  }
+  .range-slider .track {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 100%; height: 3px;
+    background: var(--color-background-tertiary);
+    border-radius: 2px;
+  }
+  .range-slider .fill {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    height: 3px; background: var(--color-text-info);
+    border-radius: 2px;
+  }
+  .range-slider input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent; pointer-events: none;
+    margin: 0; padding: 0; border: 0;
+  }
+  .range-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; pointer-events: all;
+    width: 16px; height: 16px;
+    background: white;
+    border: 2px solid var(--color-text-info);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .range-slider input[type="range"]::-moz-range-thumb {
+    pointer-events: all;
+    width: 16px; height: 16px;
+    background: white;
+    border: 2px solid var(--color-text-info);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div style="background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+
+  <div style="display: flex; align-items: center; gap: 8px; padding: 0 4px 12px; font-size: 12px; color: var(--color-text-secondary);">
+    <span>YachtWay</span><span>›</span><span>Brands</span><span>›</span><span style="color: var(--color-text-primary); font-weight: 500;">Azimut</span>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1.5rem; margin-bottom: 16px;">
+    <div style="display: flex; gap: 20px; align-items: flex-start;">
+      <div style="width: 88px; height: 88px; border-radius: var(--border-radius-md); background: var(--color-background-tertiary); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500; color: var(--color-text-primary); flex-shrink: 0; border: 0.5px solid var(--color-border-tertiary);">AZ</div>
+      <div style="flex: 1; min-width: 0;">
+        <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap;">
+          <h1 style="font-size: 22px; line-height: 1.2;">Azimut Yachts for Sale</h1>
+          <span style="font-size: 12px; color: var(--color-text-tertiary);">Founded 1969</span>
+        </div>
+        <p style="font-size: 14px; color: var(--color-text-secondary); margin: 0 0 14px;">Italian motor yacht builder known for design-led flybridges and sport cruisers, recognized as the world's largest privately owned yacht group.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;">
+          <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 2px;">Headquartered</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0;">Avigliana, Italy</p>
+          </div>
+          <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 2px;">Built in</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0;">Avigliana &amp; Viareggio</p>
+          </div>
+          <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 2px;">Models in production</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0;">42</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 16px; padding: 10px 12px; background: var(--color-background-info); border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <p style="font-size: 13px; color: var(--color-text-info); margin: 0;">Are you the owner of this shipyard?</p>
+      <button>Claim this profile</button>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <h2 style="font-size: 15px;">Azimut Authorized Dealers</h2>
+      <a href="#" style="font-size: 12px; color: var(--color-text-info); text-decoration: none;">View all 18 →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">MarineMax Pier 66</p>
+        <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Fort Lauderdale, FL</p>
+      </div>
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">Yacht Group Monaco</p>
+        <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Monte Carlo, MC</p>
+      </div>
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">Atlantic Yacht &amp; Ship</p>
+        <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Dania Beach, FL</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 16px;">
+    <h2 style="font-size: 15px; margin-bottom: 10px;">Vessel types</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="#" style="font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-primary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary);">#Flybridge</a>
+      <a href="#" style="font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-primary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary);">#SportsCruiser</a>
+      <a href="#" style="font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-primary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary);">#Megayacht</a>
+      <a href="#" style="font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-primary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary);">#OpenYacht</a>
+      <a href="#" style="font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-primary); text-decoration: none; border: 0.5px solid var(--color-border-tertiary);">#DayBoat</a>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+    <div style="background: var(--color-background-primary); border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); padding: 12px 14px;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">Price range</p>
+      <p style="font-size: 16px; font-weight: 500; margin: 0;">$385K — $14.2M</p>
+    </div>
+    <div style="background: var(--color-background-primary); border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); padding: 12px 14px;">
+      <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px;">Year range</p>
+      <p style="font-size: 16px; font-weight: 500; margin: 0;">1998 — 2025</p>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 16px;">
+    <h2 style="font-size: 15px; margin-bottom: 12px;">247 Azimut yachts for sale</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px;">
+      <input type="text" placeholder="Location" list="locations" />
+      <datalist id="locations">
+        <option value="Fort Lauderdale, FL"></option>
+        <option value="Monaco"></option>
+        <option value="Mediterranean"></option>
+        <option value="Caribbean"></option>
+      </datalist>
+      <select>
+        <option>Model</option>
+        <option>Grande</option>
+        <option>S Collection</option>
+        <option>Magellano</option>
+        <option>Atlantis</option>
+      </select>
+      <select id="year-from">
+        <option value="">Year (from)</option>
+        <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+        <option>2021</option><option>2020</option><option>2019</option><option>2018</option>
+        <option>2017</option><option>2016</option><option>2015</option><option>2010</option>
+        <option>2005</option><option>2000</option>
+      </select>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+      <div class="filter-field">
+        <div class="label-row">
+          <span>Price</span>
+          <span class="value" id="price-display">$385K — $14.2M</span>
+        </div>
+        <div class="range-slider" id="price-slider">
+          <div class="track"></div>
+          <div class="fill" id="price-fill"></div>
+          <input type="range" id="price-min" min="0" max="14200" step="50" value="385">
+          <input type="range" id="price-max" min="0" max="14200" step="50" value="14200">
+        </div>
+      </div>
+      <div class="filter-field">
+        <div class="label-row">
+          <span>Length</span>
+          <span class="value" id="length-display">38 — 138 ft</span>
+        </div>
+        <div class="range-slider" id="length-slider">
+          <div class="track"></div>
+          <div class="fill" id="length-fill"></div>
+          <input type="range" id="length-min" min="30" max="150" step="1" value="38">
+          <input type="range" id="length-max" min="30" max="150" step="1" value="138">
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <span class="switch">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </span>
+        <span style="font-size: 13px; font-weight: 500;">Show authorized dealer listings only</span>
+      </label>
+      <button style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500;">
+        <span>More filters</span>
+        <span style="font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--color-background-secondary); color: var(--color-text-secondary);">12</span>
+      </button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden;">
+        <div style="height: 110px; background: var(--color-background-tertiary);"></div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">Azimut Grande 27 Metri</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px;">2023 · 88 ft · Monaco</p>
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">$6.85M</p>
+        </div>
+      </div>
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden;">
+        <div style="height: 110px; background: var(--color-background-tertiary);"></div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">Azimut S7</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px;">2022 · 69 ft · Fort Lauderdale</p>
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">$3.12M</p>
+        </div>
+      </div>
+      <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden;">
+        <div style="height: 110px; background: var(--color-background-tertiary);"></div>
+        <div style="padding: 10px 12px;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0 0 2px;">Azimut Magellano 25</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px;">2024 · 82 ft · Viareggio</p>
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">$5.40M</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem; margin-bottom: 16px;">
+    <div style="display: flex; gap: 24px; border-bottom: 0.5px solid var(--color-border-tertiary); margin: -1rem -1.25rem 14px; padding: 0 1.25rem;">
+      <div class="tab active" data-tab="videos">Videos</div>
+      <div class="tab" data-tab="events">Events</div>
+      <div class="tab" data-tab="articles">Articles</div>
+    </div>
+
+    <div class="tab-panel active" data-panel="videos">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <a href="#" class="video-card">
+          <div class="video-thumb">
+            <div class="play-icon"></div>
+            <span class="video-duration">12:48</span>
+          </div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Azimut Grande 27 Metri Full Walkthrough</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">TheYachtMogul · 2.1M views</p>
+          </div>
+        </a>
+        <a href="#" class="video-card">
+          <div class="video-thumb">
+            <div class="play-icon"></div>
+            <span class="video-duration">18:22</span>
+          </div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Inside the Azimut S7: Sport Cruiser Tour</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">Boat International · 890K views</p>
+          </div>
+        </a>
+        <a href="#" class="video-card">
+          <div class="video-thumb">
+            <div class="play-icon"></div>
+            <span class="video-duration">9:15</span>
+          </div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Azimut Magellano 25: Long-Range Cruising</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">Motor Boat & Yachting · 540K views</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="events">
+      <div class="event-row">
+        <div class="event-date">
+          <p style="font-size: 10px; color: var(--color-text-secondary); margin: 0; letter-spacing: 0.5px;">MAY</p>
+          <p style="font-size: 14px; font-weight: 500; margin: 0;">14</p>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">Azimut Grande 36M Open House</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Pier 66 Marina, Fort Lauderdale</p>
+        </div>
+        <a href="#" style="font-size: 12px; color: var(--color-text-info); text-decoration: none; white-space: nowrap;">Details →</a>
+      </div>
+      <div class="event-row">
+        <div class="event-date">
+          <p style="font-size: 10px; color: var(--color-text-secondary); margin: 0; letter-spacing: 0.5px;">JUN</p>
+          <p style="font-size: 14px; font-weight: 500; margin: 0;">02</p>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">Azimut S7 Sea Trial Weekend</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Yacht Group Monaco, Port Hercule</p>
+        </div>
+        <a href="#" style="font-size: 12px; color: var(--color-text-info); text-decoration: none; white-space: nowrap;">Details →</a>
+      </div>
+      <div class="event-row">
+        <div class="event-date">
+          <p style="font-size: 10px; color: var(--color-text-secondary); margin: 0; letter-spacing: 0.5px;">SEP</p>
+          <p style="font-size: 14px; font-weight: 500; margin: 0;">09</p>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">Cannes Yachting Festival</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Vieux Port, Cannes · Brand stand C-12</p>
+        </div>
+        <a href="#" style="font-size: 12px; color: var(--color-text-info); text-decoration: none; white-space: nowrap;">Details →</a>
+      </div>
+      <div class="event-row" style="margin-bottom: 0;">
+        <div class="event-date">
+          <p style="font-size: 10px; color: var(--color-text-secondary); margin: 0; letter-spacing: 0.5px;">OCT</p>
+          <p style="font-size: 14px; font-weight: 500; margin: 0;">28</p>
+        </div>
+        <div style="flex: 1;">
+          <p style="font-size: 13px; font-weight: 500; margin: 0;">Fort Lauderdale International Boat Show</p>
+          <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Bahia Mar Yachting Center</p>
+        </div>
+        <a href="#" style="font-size: 12px; color: var(--color-text-info); text-decoration: none; white-space: nowrap;">Details →</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="articles">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <a href="#" class="article-card">
+          <div class="article-thumb"></div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 4px; letter-spacing: 0.3px;">BUYER'S GUIDE</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Azimut Grande vs Sunseeker 95: A Direct Comparison</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">8 min read · Mar 2026</p>
+          </div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb"></div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 4px; letter-spacing: 0.3px;">MARKET INSIGHT</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Why Azimut Holds Resale Value Better Than Most Italian Yards</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">6 min read · Feb 2026</p>
+          </div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="article-thumb"></div>
+          <div style="padding: 10px 12px;">
+            <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 4px; letter-spacing: 0.3px;">MODEL DEEP-DIVE</p>
+            <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; line-height: 1.35;">Inside the Azimut Magellano 25: Long-Range Trawler Reimagined</p>
+            <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0;">11 min read · Jan 2026</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: var(--color-background-primary); border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); padding: 1rem 1.25rem 0.5rem; margin-bottom: 16px;">
+    <h2 style="font-size: 15px; margin-bottom: 4px;">Frequently asked questions</h2>
+    <div>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary); margin-top: 10px;">
+        <summary>How much does an Azimut yacht cost?</summary>
+        <div class="answer">Azimut yachts on YachtWay currently range from $385K for older entry-level models up to $14.2M for new Grande series megayachts. Most active listings fall between $1.2M and $4.5M.</div>
+      </details>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary);">
+        <summary>Where are Azimut yachts built?</summary>
+        <div class="answer">Azimut yachts are built in Italy at two production sites: Avigliana near Turin (smaller models and S Collection) and Viareggio in Tuscany (Grande series megayachts).</div>
+      </details>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary);">
+        <summary>Who owns Azimut?</summary>
+        <div class="answer">Azimut is part of the Azimut Benetti Group, founded by Paolo Vitelli in 1969. It is the world's largest privately owned yacht group.</div>
+      </details>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary);">
+        <summary>What is the most popular Azimut model?</summary>
+        <div class="answer">Based on active listings, the Azimut Grande and S Collection ranges have the highest inventory volume on YachtWay, with the Grande 27 Metri and S7 being the most listed individual models.</div>
+      </details>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary);">
+        <summary>How many Azimut yachts are currently for sale?</summary>
+        <div class="answer">There are 247 Azimut yachts currently listed for sale on YachtWay across all model series and price ranges.</div>
+      </details>
+      <details style="border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary);">
+        <summary>Are Azimut yachts a good investment?</summary>
+        <div class="answer">Azimut maintains strong resale value relative to most production motor yacht brands, particularly in the Grande and S Collection series. Brand reputation, build quality, and a global service network through authorized dealers contribute to depreciation curves that compare favorably with peer Italian builders.</div>
+      </details>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.tab-panel[data-panel="' + target + '"]').classList.add('active');
+    });
+  });
+
+  function formatPrice(v) {
+    if (v >= 1000) return '$' + (v / 1000).toFixed(v % 1000 === 0 ? 1 : 2).replace(/\.0$/, '') + 'M';
+    return '$' + v + 'K';
+  }
+
+  function bindRange(sliderId, minId, maxId, fillId, displayId, formatter) {
+    const minInput = document.getElementById(minId);
+    const maxInput = document.getElementById(maxId);
+    const fill = document.getElementById(fillId);
+    const display = document.getElementById(displayId);
+    const min = parseFloat(minInput.min);
+    const max = parseFloat(minInput.max);
+
+    function update() {
+      let lo = parseFloat(minInput.value);
+      let hi = parseFloat(maxInput.value);
+      if (lo > hi - 1) {
+        if (event && event.target === minInput) { lo = hi - 1; minInput.value = lo; }
+        else { hi = lo + 1; maxInput.value = hi; }
+      }
+      const loPct = ((lo - min) / (max - min)) * 100;
+      const hiPct = ((hi - min) / (max - min)) * 100;
+      fill.style.left = loPct + '%';
+      fill.style.width = (hiPct - loPct) + '%';
+      display.textContent = formatter(lo) + ' — ' + formatter(hi);
+    }
+
+    minInput.addEventListener('input', update);
+    maxInput.addEventListener('input', update);
+    update();
+  }
+
+  bindRange('price-slider', 'price-min', 'price-max', 'price-fill', 'price-display', formatPrice);
+  bindRange('length-slider', 'length-min', 'length-max', 'length-fill', 'length-display', v => Math.round(v) + ' ft');
+</script>
+</body>
+</html>
